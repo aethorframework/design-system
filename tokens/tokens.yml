@@ -1,0 +1,44 @@
+# The design tokens of the Aethor identity. The only place a color is written by hand: run
+# `bin/generate` after editing, it writes assets/css/tokens.css and lib/aethor_design/colors.rb.
+#
+# colors:  name => `value` (#RRGGBB) and, when the color changes on a light page, `light` (#RRGGBB).
+# effects: name => `value` and `light` (rgba(r, g, b, a)): glows and shadows, which differ per mode.
+colors:
+  aether-light:
+    value: "#8E77FF"
+  aether:
+    value: "#8064F0"
+  aether-deep:
+    value: "#6943E0"
+  thor-light:
+    value: "#CC7705"
+  thor:
+    value: "#B45305"
+  thor-deep:
+    value: "#9E4904"
+  void:
+    value: "#070818"
+  night:
+    value: "#14162E"
+  slate:
+    value: "#2A2D4F"
+  fog:
+    value: "#A9ACCB"
+  ice:
+    value: "#F4F5FF"
+  mint:
+    value: "#4FD1A5"
+    light: "#0F8A64"
+  coral:
+    value: "#FF6B7A"
+    light: "#C7354A"
+effects:
+  glow:
+    value: "rgba(142, 119, 255, 0.28)"
+    light: "rgba(128, 100, 240, 0.22)"
+  glow-warm:
+    value: "rgba(204, 119, 5, 0.14)"
+    light: "rgba(180, 83, 5, 0.1)"
+  shadow:
+    value: "rgba(0, 0, 0, 0.7)"
+    light: "rgba(42, 45, 79, 0.35)"
