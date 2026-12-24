@@ -1,0 +1,25 @@
+/* Generated from tokens/tokens.yml by bin/generate. Do not edit by hand. */
+
+:root {
+  --aethor-aether-light: #8E77FF;
+  --aethor-aether: #8064F0;
+  --aethor-aether-deep: #6943E0;
+  --aethor-thor-light: #CC7705;
+  --aethor-thor: #B45305;
+  --aethor-thor-deep: #9E4904;
+  --aethor-void: #070818;
+  --aethor-night: #14162E;
+  --aethor-slate: #2A2D4F;
+  --aethor-fog: #A9ACCB;
+  --aethor-ice: #F4F5FF;
+  --aethor-mint: #4FD1A5;
+  --aethor-mint-for-light: #0F8A64;
+  --aethor-coral: #FF6B7A;
+  --aethor-coral-for-light: #C7354A;
+  --aethor-glow: rgba(142, 119, 255, 0.28);
+  --aethor-glow-for-light: rgba(128, 100, 240, 0.22);
+  --aethor-glow-warm: rgba(204, 119, 5, 0.14);
+  --aethor-glow-warm-for-light: rgba(180, 83, 5, 0.1);
+  --aethor-shadow: rgba(0, 0, 0, 0.7);
+  --aethor-shadow-for-light: rgba(42, 45, 79, 0.35);
+}

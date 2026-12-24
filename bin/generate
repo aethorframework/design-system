@@ -1,0 +1,41 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require_relative "../dev/generate"
+
+args = ARGV.dup
+if args.include?("-h") || args.include?("--help")
+  warn <<~USAGE
+    Usage: bin/generate [--check]
+
+    Writes from tokens/tokens.yml:
+      - assets/css/tokens.css
+      - lib/aethor_design/colors.rb
+
+    --check writes nothing and exits 1 when a file differs from what the tokens give.
+  USAGE
+  exit 0
+end
+
+check = args.delete("--check")
+unless args.empty?
+  warn "error  unknown argument: #{args.join(" ")}"
+  exit 1
+end
+
+generate = Dev::Generate.new(root: File.expand_path("..", __dir__))
+
+begin
+  paths = check ? generate.stale : generate.write
+rescue Dev::Generate::Error => e
+  warn "error  #{e.message}"
+  exit 1
+end
+
+if check
+  paths.each { |path| warn "stale  #{path}" }
+  exit(paths.empty? ? 0 : 1)
+end
+
+paths.each { |path| puts "wrote  #{path}" }
+puts "up to date" if paths.empty?
