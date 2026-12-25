@@ -18,6 +18,7 @@ RSpec.describe AethorDesign::Assets do
       fonts/OFL-Exo2.txt
       fonts/exo-2-latin-400.woff2
       fonts/exo-2-latin-600.woff2
+      js/brand.js
       logo/aethor-logo.svg
     ]
   end
@@ -97,6 +98,25 @@ RSpec.describe AethorDesign::Assets do
 
     it "load nothing from another host or from an absolute path" do
       expect(sources.map(&:last).grep(%r{\A(?:[a-z]+:)?//|\A/})).to be_empty
+    end
+  end
+
+  describe "the brand script" do
+    let(:script) { File.read(assets.path("js/brand.js")) }
+    let(:styled) { File.read(assets.path("css/brand.css")).scan(/\.(aethor-[a-z-]+)/).flatten.uniq }
+
+    it "builds only elements brand.css styles, but the hook a viewer's script finds the credit's link by" do
+      built = script.scan(/(?:className = |span\(|link\()"(aethor-[a-z-]+)"/).flatten.uniq
+      expect(built - styled).to eq(["aethor-credit-link"])
+    end
+
+    it "finds the logo where copy_to puts it" do
+      logo = script[%r{"(\.\./logo/[^"]+)"}, 1]
+      expect(File).to exist(File.expand_path(logo, File.dirname(assets.path("js/brand.js"))))
+    end
+
+    it "loads nothing from another host" do
+      expect(script.scan(%r{https?://[^"\s]+}).uniq).to eq(["https://aethorframework.org/"])
     end
   end
 

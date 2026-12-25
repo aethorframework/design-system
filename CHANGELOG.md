@@ -1,5 +1,11 @@
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-25
+
+### Added
+
+- `assets/js/brand.js`: `AethorBrand.mark()` builds the floating mark (the crystal, a link to aethorframework.org) with the page's name, and `AethorBrand.credit()` the "Powered by Aethor" credit, the markup `css/brand.css` styles, for any page or viewer. The name comes from `data-app-name` on `<body>` and the logo from `data-aethor-logo`, else from the tree beside the script.
+
 ## [0.1.0] - 2026-12-24
 
 ### Added

@@ -5,8 +5,8 @@ require_relative "aethor_design/version"
 require_relative "aethor_design/colors"
 require_relative "aethor_design/assets"
 
-# The web identity of the Aethor tools: color tokens, logo, typeface and brand stylesheet, as plain files a tool
-# copies into the pages it generates. The gem knows no tool and no viewer.
+# The web identity of the Aethor tools: color tokens, logo, typeface, brand stylesheet and brand script, as plain
+# files a tool copies into the pages it generates. The gem knows no tool and no viewer.
 #
 #   AethorDesign.path("fonts/exo-2-latin-400.woff2") # => "/.../assets/fonts/exo-2-latin-400.woff2"
 #   AethorDesign.files                               # => ["css/brand.css", "css/tokens.css", ...]

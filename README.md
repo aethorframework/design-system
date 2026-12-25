@@ -19,6 +19,7 @@ assets/
 ├── css/tokens.css          the palette, the glows and the shadow, as CSS variables (--aethor-*)
 ├── css/brand.css           the typeface, the floating mark and the credit; imports tokens.css
 ├── fonts/                  Exo 2 (400 and 600, latin, WOFF2) and its licence
+├── js/brand.js             builds the markup of the floating mark and the credit, for any page
 └── logo/aethor-logo.svg    the crystal mark
 ```
 
@@ -55,6 +56,22 @@ relative, so the tree works from any directory or path prefix:
 
 The stylesheet sets the dark palette. A viewer or a page that has a light mode sets the `--aethor-ui-*` colors and
 reads the `-for-light` variables there.
+
+`js/brand.js` builds the markup `brand.css` styles, so every page shows the same mark and credit; the page decides
+where they go:
+
+```html
+<body data-app-name="Orders API">
+  <script src="aethor/js/brand.js"></script>
+  <script>
+    document.querySelector("nav").prepend(AethorBrand.mark()); // the floating mark and the name
+    document.querySelector("footer").append(AethorBrand.credit()); // "Powered by Aethor"
+  </script>
+</body>
+```
+
+The logo is `data-aethor-logo` on `<body>` when the tree is elsewhere, else `../logo/aethor-logo.svg` from the
+script. The name is `data-app-name`, else `API docs`.
 
 ## Contributing
 

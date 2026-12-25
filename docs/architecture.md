@@ -6,6 +6,7 @@ assets/                        what a tool copies into its pages
 ├── css/tokens.css             generated from the tokens (--aethor-* variables)
 ├── css/brand.css              hand-written: typeface, floating mark, credit; imports tokens.css
 ├── fonts/                     Exo 2 400 and 600 (latin, WOFF2) and OFL-Exo2.txt
+├── js/brand.js                hand-written: AethorBrand.mark() and .credit(), the markup brand.css styles
 └── logo/aethor-logo.svg
 lib/aethor_design.rb           the API: files, path, copy_to (delegated to Assets)
 lib/aethor_design/
