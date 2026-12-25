@@ -8,15 +8,15 @@ Gem::Specification.new do |spec|
   spec.authors = ["Aethor Framework"]
   spec.email = ["dev@aethorframework.org"]
 
-  spec.summary = "The web identity of the Aethor tools: color tokens, logo, typeface and brand stylesheet."
+  spec.summary = "Web identity of the Aethor tools."
   spec.description = <<~DESC.tr("\n", " ").strip
-    Shared design tokens and brand assets for the pages the Aethor tools generate, delivered as plain files that
-    a tool copies into what it writes, with nothing loaded from another host.
+    Color tokens, logo, typeface and brand stylesheet and script, as files the Aethor tools copy into their pages.
   DESC
   spec.homepage = "https://aethorframework.org/"
   spec.license = "Apache-2.0"
   spec.required_ruby_version = ">= 4.0"
 
+  # What ships: the code, the assets, and the documents Apache-2.0 asks to distribute.
   spec.files = Dir["lib/**/*", "assets/**/*"] + %w[CHANGELOG.md LICENSE.txt NOTICE README.md TRADEMARKS.md]
   spec.require_paths = ["lib"]
 
@@ -25,4 +25,6 @@ Gem::Specification.new do |spec|
   spec.metadata["changelog_uri"] = "https://github.com/aethorframework/design-system/blob/main/CHANGELOG.md"
   spec.metadata["bug_tracker_uri"] = "https://github.com/aethorframework/design-system/issues"
   spec.metadata["rubygems_mfa_required"] = "true"
+
+  # Runtime dependencies: none, the gem is files.
 end
