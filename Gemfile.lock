@@ -1,7 +1,7 @@
 PATH
   remote: .
   specs:
-    aethor-design-system (0.1.0)
+    aethor-design-system (0.2.0)
 
 GEM
   remote: https://rubygems.org/
@@ -150,7 +150,7 @@ DEPENDENCIES
   rubocop-thread_safety (~> 0.8)
 
 CHECKSUMS
-  aethor-design-system (0.1.0)
+  aethor-design-system (0.2.0)
   ast (2.4.3) sha256=954615157c1d6a382bc27d690d973195e79db7f55e9765ac7c481c60bdb4d383
   bigdecimal (4.1.4) sha256=786b23cdc1f7d300c68400d618781cf8c812a5eceb657e7792774569a8cae593
   bundler-audit (0.9.3) sha256=81c8766c71e47d0d28a0f98c7eed028539f21a6ea3cd8f685eb6f42333c9b4e9
