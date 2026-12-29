@@ -36,6 +36,22 @@ The paths are relative to `assets/` and a consumer copies the tree keeping its l
 
 `localStorage` keys: `aethor-theme` (`light` or `dark`) and `aethor-sidebar` (`folded` or `open`).
 
+## Fresh data for the graph
+
+A page may change what the graph draws while it is open, which a consumer that keeps the graph up to date over a socket
+does. It swaps the children of `ul.graph-nodes` (the cards) and the text of `script#architecture-data` (the nodes, the
+links and the layouts, in the same schema), and tells the frame with the event `architecture:refresh` on
+`div#architecture-graph`:
+
+```js
+graph.dispatchEvent(new CustomEvent("architecture:refresh"));
+```
+
+The graph reads the data and the cards again and keeps what the reader chose: the layout (when the new data still has
+it, else the first), the zoom and the pan, and the cards moved by hand (a card that left is forgotten; one that arrived
+is placed by the layout). The hover and the focus of the new cards light their links as the old ones did. The page keeps
+to those two swaps: the frame, the scene, the zoom, the legend and the layout menu stay.
+
 ## The components
 
 Each is the markup the sheets style and the scripts read. A consumer may add elements and classes of its own; it may not
