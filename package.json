@@ -1,0 +1,22 @@
+{
+  "name": "aethor-design-system-tests",
+  "private": true,
+  "description": "Development tools of aethor-design-system: the tests of its scripts. Nothing here ships in the gem.",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "lint": "eslint test eslint.config.js vitest.config.js",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "npm run lint && npm run format:check && npm test"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@vitest/eslint-plugin": "1.6.30",
+    "eslint": "10.17.0",
+    "globals": "17.15.1",
+    "jsdom": "31.3.0",
+    "prettier": "3.10.3",
+    "vitest": "5.1.2"
+  }
+}

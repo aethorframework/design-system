@@ -28,6 +28,18 @@ pre-commit:
       glob: "{tokens/**/*,assets/css/tokens.css,lib/aethor_design/colors.rb}"
       run: bin/generate --check
 
+    eslint:
+      glob: "{test/**/*.js,*.config.js}"
+      run: npx eslint {staged_files}
+
+    prettier:
+      glob: "{test/**/*.js,*.config.js,package.json,.prettierrc.json}"
+      run: npx prettier --check {staged_files}
+
+    javascript-tests:
+      glob: "{assets/components/scripts/**/*.js,test/**/*.js,spec/fixtures/components/*.html}"
+      run: npm test
+
 pre-push:
   parallel: false
   commands:
@@ -42,3 +54,6 @@ pre-push:
 
     bundler-audit:
       run: bundle exec bundle-audit check --update
+
+    javascript:
+      run: npm run check

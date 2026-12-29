@@ -1,0 +1,17 @@
+# Prettier formats the JavaScript tooling and the tests. The scripts and styles the gem ships, the fixtures and
+# the Ruby side keep their own style.
+assets/
+spec/
+lib/
+docs/
+plans/
+bin/
+dev/
+tokens/
+bundle/
+coverage/
+node_modules/
+*.md
+*.yml
+*.html
+*.css

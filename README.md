@@ -27,6 +27,12 @@ The colors are named after the brand: `--aethor-aether`, `--aethor-thor`, `--aet
 A color that changes on a light page has a second variable, `--aethor-mint-for-light`; the glows and the shadow
 have one too (`--aethor-glow-for-light`).
 
+## The components
+
+`assets/components/` holds the style sheets and the scripts the Aethor pages draw with (the apps portal, its sidebar,
+flyouts and architecture graph), and `AethorDesign::Components` lists them in the order a page loads them. The markup
+is each tool's own; [`docs/components.md`](docs/components.md) is the contract between the two.
+
 ## Use it from a Ruby tool
 
 ```ruby

@@ -1,0 +1,61 @@
+/* Motion: the keyframes of the page, and none of it for a reader who asks for less. */
+@keyframes levitate {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-0.6deg);
+  }
+
+  50% {
+    transform: translateY(-8px) rotate(0.6deg);
+  }
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.75;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* A switch of theme: while theme.js keeps the class on the root, every layer of the page takes the new colours over the
+   same duration, so none leads the others. Hover, drag and zoom keep their own transitions the rest of the time. The
+   rule is important because the components set their own `transition` with more specific selectors. */
+@media (prefers-reduced-motion: no-preference) {
+  :root.theme-switching,
+  :root.theme-switching *,
+  :root.theme-switching *::before,
+  :root.theme-switching *::after {
+    transition:
+      background-color var(--theme-duration) ease,
+      color var(--theme-duration) ease,
+      border-color var(--theme-duration) ease,
+      box-shadow var(--theme-duration) ease,
+      fill var(--theme-duration) ease,
+      stroke var(--theme-duration) ease !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

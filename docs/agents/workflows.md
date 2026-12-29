@@ -2,8 +2,7 @@
 
 ## Release
 
-1. `bin/bump <X.Y.Z|patch|minor|major>`, then commit what it lists in a pull request (before the first
-   release, on `main`, as the maintainer decides).
+1. `bin/bump <X.Y.Z|patch|minor|major>`, then commit what it lists in a pull request from a feature branch.
 2. Merge into `main`: `.github/workflows/release.yml` tags `vX.Y.Z` and publishes the gem.
    If the workflow fails after the merge (the tag is still missing), fix the cause and run it again from
    the Actions tab (`workflow_dispatch`). The usual cause is the RubyGems trusted publisher: it must name
