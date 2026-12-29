@@ -104,16 +104,23 @@
       if (g.live && !event.target.closest("[data-node], .zoom")) g.fit();
     });
 
-    g.nodes.forEach(function (node) {
+    // The hover and the focus of a card light its links. A card is bound once, however often the graph reads its
+    // cards again.
+    const bound = new WeakSet();
+    function bind(node) {
       const card = g.cards[node.id];
+      if (bound.has(card)) return;
+      bound.add(card);
       const lit = function () { if (g.live) focusOn(node.id); };
       const unlit = function () { if (g.live) blur(); };
       card.addEventListener("pointerenter", lit);
       card.addEventListener("pointerleave", unlit);
       card.addEventListener("focusin", lit);
       card.addEventListener("focusout", unlit);
-    });
+    }
 
-    return {light: light, blur: blur};
+    g.nodes.forEach(bind);
+
+    return {light: light, blur: blur, bind: bind};
   };
 })(window.AethorGraph = window.AethorGraph || {});

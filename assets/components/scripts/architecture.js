@@ -19,6 +19,10 @@
 //   pointer.js  hover, drag a card, pan the scene
 //   toolbar.js  the buttons and the layout menu
 //   legend.js   what an entry of the legend stands for, lit in the graph
+//
+// A page may swap what the graph draws while it is open (the children of `ul.graph-nodes` and the text of
+// `script#architecture-data`) and say so with the event `architecture:refresh` on the frame: the graph reads the data
+// and the cards again and keeps what the reader chose (the layout, the zoom and pan, and the cards moved by hand).
 (function (parts) {
   const graph = document.getElementById("architecture-graph");
   const data = document.getElementById("architecture-data");
@@ -26,13 +30,28 @@
 
   const FALLBACK = {name: "", gap: {x: 48, y: 88}, rise: 1, line: "curved", nodes: {}, routes: []};
   const model = JSON.parse(data.textContent);
-  const layouts = model.layouts && model.layouts.length ? model.layouts : [FALLBACK];
-  const start = layouts[0].nodes;
+  function layoutsOf(source) { return source.layouts && source.layouts.length ? source.layouts : [FALLBACK]; }
+
+  const layouts = layoutsOf(model);
+  let start = layouts[0].nodes;
   const list = graph.querySelector(".graph-nodes");
   const wide = window.matchMedia("(min-width: 36rem)");
 
   const cards = {};
-  list.querySelectorAll("[data-node]").forEach(function (card) { cards[card.dataset.node] = card; });
+  function collect() {
+    Object.keys(cards).forEach(function (id) { delete cards[id]; });
+    list.querySelectorAll("[data-node]").forEach(function (card) { cards[card.dataset.node] = card; });
+  }
+  collect();
+
+  function nodesOf(source) { return source.nodes.filter(function (node) { return cards[node.id] && start[node.id]; }); }
+
+  // Each link keeps the path the layout gave it; the paths of a layout are listed in the order of the links.
+  function edgesOf(source) {
+    return source.edges
+      .map(function (edge, index) { return Object.assign({index: index}, edge); })
+      .filter(function (edge) { return start[edge.source] && start[edge.target]; });
+  }
 
   const g = {
     graph: graph,
@@ -41,11 +60,8 @@
     layouts: layouts,
     current: layouts[0],
     cards: cards,
-    nodes: model.nodes.filter(function (node) { return cards[node.id] && start[node.id]; }),
-    // Each link keeps the path the layout gave it; the paths of a layout are listed in the order of the links.
-    edges: model.edges
-      .map(function (edge, index) { return Object.assign({index: index}, edge); })
-      .filter(function (edge) { return start[edge.source] && start[edge.target]; }),
+    nodes: nodesOf(model),
+    edges: edgesOf(model),
     unit: {x: 0, y: 0},         // in pixels: one card width and its gap, one row and its gap
     half: {w: 0, h: 0},         // half the size of a card
     centre: {},                 // id -> {x, y}: where the middle of each card is
@@ -89,6 +105,36 @@
   g.restore = function () { if (g.live) redraw(); };
 
   ["links", "view", "pointer", "toolbar", "legend"].forEach(function (part) { Object.assign(g, parts[part](g)); });
+
+  // ---- Fresh data ------------------------------------------------------------------------------------
+
+  // Reads the data and the cards again. The preset the reader chose stays when the new data has it, the cards moved by
+  // hand stay where they were left, and the zoom and the pan are not touched.
+  function refresh() {
+    const fresh = JSON.parse(data.textContent);
+    const moved = Object.assign({}, g.moved);
+    const centres = Object.assign({}, g.centre);
+    const name = g.current.name;
+    collect();
+    g.layouts = layoutsOf(fresh);
+    start = g.layouts[0].nodes;
+    g.current = g.layouts.find(function (preset) { return preset.name === name; }) || g.layouts[0];
+    g.nodes = nodesOf(fresh);
+    g.edges = edgesOf(fresh);
+    g.nodes.forEach(g.bind);
+    g.mark();
+    if (!g.live || !g.nodes.length) { sync(); return; }
+    layout();
+    Object.keys(moved).forEach(function (id) {
+      if (!g.centre[id] || !centres[id]) return;
+      g.centre[id] = centres[id];
+      g.moved[id] = true;
+    });
+    g.position();
+    g.draw();
+  }
+
+  graph.addEventListener("architecture:refresh", refresh);
 
   // ---- Live or plain: the graph is drawn on wide screens, and is a plain list of cards on narrow ones --
 

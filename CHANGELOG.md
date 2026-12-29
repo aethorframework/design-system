@@ -1,5 +1,14 @@
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-29
+
+### Added
+
+- The graph can be given fresh data while a page is open: the page swaps the cards of `ul.graph-nodes` and the text of
+  `script#architecture-data`, and sends `architecture:refresh` to `#architecture-graph`. The graph reads them again and
+  keeps the layout the reader chose, the zoom and the pan, and the cards moved by hand. Documented in
+  `docs/components.md`, tested in `test/js/graph-refresh.test.js`. It is additive: the contract version stays at 1.
+
 ## [0.3.0] - 2026-12-29
 
 ### Added
