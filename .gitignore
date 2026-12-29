@@ -80,3 +80,6 @@ build-iPhoneSimulator/
 
 # Private extra patterns for the forbidden-terms gate
 /.forbidden_terms
+
+# JavaScript development tools (the tests of the scripts)
+/node_modules/

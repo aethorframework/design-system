@@ -10,8 +10,9 @@ RSpec.describe AethorDesign::Assets do
   subject(:assets) { described_class.new }
 
   let(:css) { assets.files.grep(/\.css\z/) }
+  let(:expected_files) { (identity_files + AethorDesign::Components.files).sort }
 
-  let(:expected_files) do
+  let(:identity_files) do
     %w[
       css/brand.css
       css/tokens.css
@@ -84,6 +85,9 @@ RSpec.describe AethorDesign::Assets do
   end
 
   describe "the stylesheets" do
+    # A fragment (`#edge-shadow`, an element of the page) and a data URI are not files of the tree.
+    let(:files) { sources.reject { |_name, url| url.start_with?("data:", "#") } }
+
     let(:sources) do
       css.flat_map do |name|
         text = File.read(assets.path(name))
@@ -92,7 +96,7 @@ RSpec.describe AethorDesign::Assets do
     end
 
     it "refer to nothing that is not in the tree" do
-      found = sources.map { |name, url| File.exist?(File.expand_path(url, File.dirname(assets.path(name)))) }
+      found = files.map { |name, url| File.exist?(File.expand_path(url, File.dirname(assets.path(name)))) }
       expect(found).to all(be(true))
     end
 

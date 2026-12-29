@@ -19,6 +19,7 @@ group :development do
 end
 
 group :development, :test do
+  gem "nokogiri", "~> 1.19"
   gem "rake", "~> 13.4"
   gem "rspec", "~> 3.13"
 end

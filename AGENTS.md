@@ -13,6 +13,7 @@ bundle exec reek .                # with a path: without one it reads stdin and 
 gem build aethor-design-system.gemspec
 bin/sandbox build                 # install the gem from this checkout in the sandbox; then `shell`
 bin/generate                      # tokens.yml -> tokens.css and colors.rb (--check: report only)
+npm ci && npm run check           # the tests of the scripts: ESLint, Prettier and Vitest (Node from .node-version)
 bin/bump patch                    # X.Y.Z|patch|minor|major: version, changelog, lockfile
 ```
 
@@ -38,4 +39,6 @@ bin/bump patch                    # X.Y.Z|patch|minor|major: version, changelog,
 - Public files must not name any other edition or its commands: `spec/package/forbidden_terms_spec.rb` fails on
   them.
 - RuboCop and Reek stay at their strict defaults. Never relax a cop or add a suppression comment.
-- Agents do not `git add`, commit or push. Before the first release there are no feature branches: work on `main`.
+- Agents do not `git add`, commit or push. The gem is released (0.2.0 on RubyGems), so a change goes on a feature
+  branch and in a pull request. Create the branch with `git switch --no-track -c <branch> origin/main`, so that the
+  maintainer's next push does not target `main`.

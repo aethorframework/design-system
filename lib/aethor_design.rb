@@ -4,6 +4,7 @@ require "forwardable"
 require_relative "aethor_design/version"
 require_relative "aethor_design/colors"
 require_relative "aethor_design/assets"
+require_relative "aethor_design/components"
 
 # The web identity of the Aethor tools: color tokens, logo, typeface, brand stylesheet and brand script, as plain
 # files a tool copies into the pages it generates. The gem knows no tool and no viewer.
@@ -12,6 +13,7 @@ require_relative "aethor_design/assets"
 #   AethorDesign.files                               # => ["css/brand.css", "css/tokens.css", ...]
 #   AethorDesign.copy_to("public/aethor")            # the tree, keeping its layout
 #   AethorDesign::Colors::VALUES["aether"]           # => "#8064F0"
+#   AethorDesign::Components.files                   # => ["components/styles/tokens.css", ...] in load order
 module AethorDesign
   # The files of the gem.
   FILES = Assets.new.freeze

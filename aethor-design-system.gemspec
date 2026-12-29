@@ -10,7 +10,8 @@ Gem::Specification.new do |spec|
 
   spec.summary = "Web identity of the Aethor tools."
   spec.description = <<~DESC.tr("\n", " ").strip
-    Color tokens, logo, typeface and brand stylesheet and script, as files the Aethor tools copy into their pages.
+    Color tokens, logo, typeface, brand stylesheet and script, and the style sheets and scripts of the components
+    of the Aethor pages, as files the Aethor tools copy into their pages.
   DESC
   spec.homepage = "https://aethorframework.org/"
   spec.license = "Apache-2.0"
