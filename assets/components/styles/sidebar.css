@@ -23,7 +23,7 @@
   flex-direction: column;
   overflow: hidden;
   border: 1px solid var(--rule);
-  border-radius: 1.4rem;
+  border-radius: var(--panel-radius);
   background: var(--surface);
 }
 
@@ -37,6 +37,7 @@
 }
 
 .sidebar-title {
+  flex: 1;
   margin: 0;
   font-size: 0.72rem;
   font-weight: 600;
@@ -72,62 +73,6 @@
   transition: transform 220ms ease;
 }
 
-/* The theme switch: a sun and a moon in a track, and a knob that rests on the current one (theme.js).
-   It sits before the fold toggle; folded, it stands up at the foot of the rail. */
-.theme-toggle {
-  --knob: 1.1rem;
-  /* From one end of the track to the other: its length less the knob, both insets and the border. */
-  --travel: calc(2.75rem - var(--knob) - 0.3rem - 2px);
-  position: relative;
-  display: flex;
-  flex: none;
-  align-items: center;
-  justify-content: space-between;
-  width: 2.75rem;
-  height: 1.5rem;
-  margin-left: auto;
-  padding: 0 0.3rem;
-  border: 1px solid var(--rule);
-  border-radius: 999px;
-  background: none;
-  color: var(--muted);
-  cursor: pointer;
-  transition: border-color var(--ease);
-}
-
-.theme-toggle::before {
-  position: absolute;
-  top: calc(50% - var(--knob) / 2);
-  left: 0.15rem;
-  width: var(--knob);
-  height: var(--knob);
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--accent) 22%, var(--surface-hover));
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent);
-  content: "";
-  transition: transform 220ms ease;
-}
-
-.theme-toggle[aria-checked="true"]::before {
-  transform: translateX(var(--travel));
-}
-
-.theme-toggle:hover,
-.theme-toggle:focus-visible {
-  border-color: var(--accent);
-  outline: none;
-}
-
-.theme-icon {
-  position: relative;
-  transition: color var(--ease);
-}
-
-.theme-toggle[aria-checked="false"] .theme-sun,
-.theme-toggle[aria-checked="true"] .theme-moon {
-  color: var(--accent);
-}
-
 .sidebar-body {
   flex: 1;
   min-height: 0;
@@ -148,8 +93,8 @@
   transform: rotate(180deg);
 }
 
-/* The rail: the fold toggle on top, the theme switch standing up at its foot, and the title written
-   down the middle of the rail, one upright letter under the other, widely spaced. */
+/* The rail: the fold toggle on top and the title written down the middle of the rail, one upright letter under the
+   other, widely spaced. */
 @media (width > 48rem) {
   .sidebar-folded .sidebar {
     width: 3rem;
@@ -178,23 +123,6 @@
     text-orientation: upright;
     writing-mode: vertical-rl;
     transform: translate(-50%, -50%);
-  }
-
-  .sidebar-folded .theme-toggle {
-    flex-direction: column;
-    width: 1.5rem;
-    height: 2.75rem;
-    margin-left: 0;
-    padding: 0.3rem 0;
-  }
-
-  .sidebar-folded .theme-toggle::before {
-    top: 0.15rem;
-    left: calc(50% - var(--knob) / 2);
-  }
-
-  .sidebar-folded .theme-toggle[aria-checked="true"]::before {
-    transform: translateY(var(--travel));
   }
 }
 

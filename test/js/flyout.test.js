@@ -97,6 +97,115 @@ describe("flyout.js", () => {
     });
   });
 
+  describe("a chip", () => {
+    let chip;
+    let flyout;
+
+    beforeEach(() => {
+      chip = window.document.querySelector(".chip-main").closest(".chip");
+      flyout = window.document.getElementById(chip.querySelector(".chip-main").dataset.flyout);
+    });
+
+    it("opens its flyout when its name is clicked", () => {
+      chip.querySelector(".chip-main").click();
+      expect(flyout.classList.contains("open")).toBe(true);
+    });
+
+    it("gives the focus back to its name when the flyout closes", () => {
+      chip.querySelector(".chip-main").click();
+      keydown(window, "Escape");
+      expect(window.document.activeElement).toBe(chip.querySelector(".chip-main"));
+    });
+
+    it("does not open when one of its buttons is clicked", () => {
+      chip.querySelector(".chip-actions .act").click();
+      expect(flyout.classList.contains("open")).toBe(false);
+    });
+  });
+
+  describe("the focus of an open flyout", () => {
+    let flyout;
+    let controls;
+
+    const tab = (options = {}) => {
+      const press = new window.KeyboardEvent("keydown", {
+        key: "Tab",
+        bubbles: true,
+        cancelable: true,
+        ...options,
+      });
+      window.document.activeElement.dispatchEvent(press);
+      return press;
+    };
+
+    beforeEach(() => {
+      triggers[0].click();
+      flyout = flyoutOf(triggers[0]);
+      controls = [...flyout.querySelectorAll("button, a[href]")].filter((el) => !el.disabled);
+    });
+
+    it("starts on the close button", () => {
+      expect(window.document.activeElement).toBe(flyout.querySelector(".flyout-close"));
+    });
+
+    it("takes the Tab for itself, so the browser does not move the focus", () => {
+      expect(tab().defaultPrevented).toBe(true);
+    });
+
+    it("moves to the next control with Tab", () => {
+      tab();
+      expect(window.document.activeElement).toBe(controls[1]);
+    });
+
+    it("goes back to the first control after the last", () => {
+      controls.at(-1).focus();
+      tab();
+      expect(window.document.activeElement).toBe(controls[0]);
+    });
+
+    it("goes from the first control to the last with Shift+Tab", () => {
+      controls[0].focus();
+      tab({ shiftKey: true });
+      expect(window.document.activeElement).toBe(controls.at(-1));
+    });
+
+    it("skips a control that is disabled", () => {
+      const disabled = flyout.appendChild(window.document.createElement("button"));
+      disabled.disabled = true;
+      controls.at(-1).focus();
+      tab();
+      expect(window.document.activeElement).toBe(controls[0]);
+    });
+
+    it("brings the focus back when it lands outside", () => {
+      window.document.querySelector(".crystal").focus();
+      expect(window.document.activeElement).toBe(flyout.querySelector(".flyout-close"));
+    });
+
+    it("lets a spotlight opened over it keep the focus", () => {
+      run(window, "spotlight");
+      window.document.querySelector("[data-spotlight]").click();
+      expect(window.document.activeElement).toBe(
+        window.document.querySelector(".spotlight-field input"),
+      );
+    });
+
+    it("leaves the Escape of a spotlight over it to the spotlight", () => {
+      run(window, "spotlight");
+      window.document.querySelector("[data-spotlight]").click();
+      window.document
+        .querySelector(".spotlight-field input")
+        .dispatchEvent(new window.KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+      expect(flyout.classList.contains("open")).toBe(true);
+    });
+
+    it("lets the focus go once it is closed", () => {
+      keydown(window, "Escape");
+      window.document.querySelector(".crystal").focus();
+      expect(window.document.activeElement).toBe(window.document.querySelector(".crystal"));
+    });
+  });
+
   describe("a card whose flyout is not on the page", () => {
     it("opens nothing", () => {
       const stray = window.document.createElement("button");

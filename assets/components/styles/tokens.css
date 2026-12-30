@@ -3,7 +3,10 @@
 :root {
   --radius: 0.9rem;
   /* The space between the graph frame and the sides and the bottom of the window. */
-  --gutter: clamp(1rem, 2.5vw, 2rem);
+  /* One gap serves the edges of the page and the space between the header, the sidebar and the graph. */
+  --gutter: clamp(0.75rem, 1.8vw, 1.25rem);
+  /* One radius for those three panels. */
+  --panel-radius: 1.25rem;
   --ease: 200ms ease;
   /* How long a switch of theme takes, for every layer of the page at once (motion.css, theme.js). */
   --theme-duration: 500ms;
@@ -38,6 +41,13 @@
   --role-data: var(--aethor-ice);
   --role-observability: var(--aethor-fog);
   --role-platform: var(--aethor-thor);
+  /* The led of a node: its state. Running is the green of the first chip the portal drew, and each other colour is the
+     CLI's (error coral, warning Thor amber). A lit led has the double ring, in the colour of the node's role. */
+  --status-running: #02d77d;
+  --status-error: var(--aethor-coral);
+  --status-warning: var(--aethor-thor-light);
+  --status-stopped: var(--aethor-slate);
+  --status-available: var(--aethor-ice);
 }
 
 :root[data-theme="light"] {
@@ -63,6 +73,12 @@
   --role-data: var(--aethor-void);
   --role-observability: var(--aethor-slate);
   --role-platform: var(--aethor-thor-deep);
+  /* Deeper than the dark theme's, so each meets 3:1 on Ice (stopped is dim on purpose). */
+  --status-running: #12803e;
+  --status-error: var(--aethor-coral-for-light);
+  --status-warning: var(--aethor-thor-deep);
+  --status-stopped: var(--aethor-fog);
+  --status-available: var(--aethor-void);
 }
 
 /* Any element with a role (a card, a band, a swatch of the legend) takes the colour of that role. */

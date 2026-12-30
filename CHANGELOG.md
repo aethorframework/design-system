@@ -1,5 +1,45 @@
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-30
+
+### Added
+
+- The header is a panel of one row (`header.topbar`, 3.4rem) with the brand on the left, a slot in the middle and the
+  actions on the right, in place of the tall centred hero. The theme switch moves from the sidebar to the actions, now with
+  the height of `.icon-btn`, the hairline-bordered button for a bell or a gear (with `.badge` for a count). Under 40rem only
+  the crystal of the brand stays.
+- A spotlight: `button.picker[data-spotlight]` opens `div.spotlight`, a search over a list the consumer draws. Typing
+  filters, the arrows move, Enter chooses (the event `spotlight:choose`, and the page goes to `data-href` unless the
+  event is cancelled) and Escape closes. Also with Ctrl+K or Cmd+K. While it is open the focus stays inside it: Tab goes
+  round its controls and a focus that lands outside comes back. `spotlight.css` and `spotlight.js`.
+- The chip has two lines of a fixed height: the led, an icon for the kind of node, the name and the buttons that act on it
+  (`.act`, with `.act-fold` ones that fold away when the chip is narrower than 17rem), and a line (`.chip-line`) that holds
+  the description or else the URL. A chip without a description is as tall as any other.
+- Every chip opens its node's flyout through one button, its name (`button.chip-main`), whose `::after` covers the whole
+  chip. A click anywhere on the chip, or Enter or Space on the name, opens it, and the buttons that act on the node sit
+  above it, not inside it, so no control holds another one (a spec checks the reference page).
+- The flyout of a node has one layout: a tile with the logo or the language icon as tall as the kind, the name and the
+  version beside it, a description of two lines, a place for actions (`.fly-actions`, `.btn`), and sections (`.fly-section`)
+  of copyable fields and details. While a flyout is open the focus stays inside it, as in the spotlight: Tab goes round
+  its enabled controls and a focus that lands outside comes back to the close button. A spotlight opened over a flyout
+  keeps the focus and the Escape.
+- Icons, under `assets/components/icons/`: a drawing for each kind of node, the languages of a microservice, the
+  actions on a node and the header. `Components.icons` lists them and `Components.kind_icon(kind)` gives the icon of a kind.
+- Status tokens (`--status-running`, `--status-error`, `--status-warning`, `--status-stopped`, `--status-available`) for
+  both themes. A lit led has the double ring, in the colour of the node's role. Running is `#02D77D` (`#12803E` on a light
+  page); error and warning are the colours of the CLI. Specs check that each lit colour has 3:1 on its page.
+- `--panel-radius` for the header, the sidebar and the graph frame, which had 1.4rem each on its own, and a smaller
+  `--gutter`, which is the space to the edges of the page and between the three panels.
+
+### Changed
+
+- **Breaking, contract version 2.** `header.hero` and `hero.css` are replaced by `header.topbar` and `header.css`; the theme
+  switch is no longer in `header.sidebar-head`; a chip's markup changes (`chip-top` holds `chip-kind` and `chip-actions`,
+  `chip-line` replaces `chip-desc`, `chip-host` and `chip-adapter` are gone, the chip is no longer a `button` or `a` that holds its buttons, `chip-active` is gone and `data-state` says
+  whether it runs); the flyout's header is `header.flyout-header.fly-head`; the adapter's logo moves from the chip to the
+  flyout's tile. The led of a running chip is green (it was the colour of the node's role).
+- The levitation of the crystal is gone with the hero: the brand's crystal only breathes.
+
 ## [0.4.0] - 2026-12-29
 
 ### Added

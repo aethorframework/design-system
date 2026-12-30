@@ -59,36 +59,4 @@ describe("sidebar.js", () => {
       );
     });
   });
-
-  describe("the logo of an adapter", () => {
-    let adapter;
-
-    beforeEach(() => {
-      run(window, "sidebar");
-      ready(window);
-      adapter = window.document.querySelector(".chip-adapter");
-    });
-
-    it("slides its name out when it is clicked", () => {
-      adapter.click();
-      expect(adapter.classList.contains("is-named")).toBe(true);
-    });
-
-    it("slides its name back on a second click", () => {
-      adapter.click();
-      adapter.click();
-      expect(adapter.classList.contains("is-named")).toBe(false);
-    });
-
-    it("stops ringing once it is answered", () => {
-      adapter.click();
-      expect(adapter.classList.contains("is-answered")).toBe(true);
-    });
-
-    it("does not follow the chip's own click", () => {
-      const click = new window.MouseEvent("click", { bubbles: true, cancelable: true });
-      adapter.dispatchEvent(click);
-      expect(click.defaultPrevented).toBe(true);
-    });
-  });
 });
