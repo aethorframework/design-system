@@ -1,5 +1,8 @@
-/* Chips: the short entries of the sidebar, one per microservice or capability, with the led that says
-   whether it runs, its host or adapter, and a line of description. */
+/* Chips: the short entries of the sidebar, one per microservice or capability. A chip has two lines of a fixed height,
+   so every chip of every section is as tall as any other: the first holds the led (the node's state), the icon of its
+   kind, its name and the buttons that act on it; the second holds its description, or its URL when it has none. A chip
+   opens the flyout of its node through one button, its name (`.chip-main`), which is stretched over the whole chip; the
+   buttons that act on the node sit above it, beside the name and not inside it. */
 .chips {
   display: grid;
   gap: 0.4rem;
@@ -8,12 +11,18 @@
   list-style: none;
 }
 
+/* The chip is the container of its own width: when it is narrow its secondary buttons fold into the menu. */
+.chips > li {
+  container-type: inline-size;
+}
+
 .chip {
+  position: relative;
   display: grid;
-  gap: 0.15rem;
+  gap: 0.1rem;
   width: 100%;
   min-width: 0;
-  padding: 0.5rem 0.7rem;
+  padding: 0.35rem 0.6rem 0.4rem 0.7rem;
   border: 1px solid var(--rule);
   border-radius: 0.6rem;
   background: none;
@@ -23,66 +32,103 @@
   transition: background var(--ease), border-color var(--ease);
 }
 
+.chip:has(.chip-main),
 a.chip,
 button.chip {
   cursor: pointer;
 }
 
-a.chip:hover,
+.chip:hover,
 a.chip:focus-visible,
-button.chip:hover,
 button.chip:focus-visible {
   background: var(--surface-hover);
   border-color: color-mix(in srgb, var(--accent) 55%, var(--rule));
   outline: none;
 }
 
+/* The one button that opens the flyout is the name. Its ::after covers the whole chip, so a click anywhere on the chip
+   is a click on it; the buttons that act on the node are above it (`.chip-actions`), and are not inside it. */
+.chip-main {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.chip-main::after {
+  position: absolute;
+  inset: -1px;
+  border-radius: 0.6rem;
+  content: "";
+}
+
+.chip-main:focus-visible {
+  outline: none;
+}
+
+.chip-main:focus-visible::after {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* A capability the workspace does not have: dashed, and dimmer. */
 .chip-inactive {
   border-style: dashed;
   opacity: 0.55;
 }
 
-/* An inactive site chip that copies a command (copy.js): it lights a little on hover and while it shows that
-   the command was copied, and keeps its dashed border so it does not read as a running site. */
+/* An inactive chip that copies a command (copy.js) lights a little on hover and while it shows that the command was
+   copied, and keeps its dashed border so it does not read as a running node. */
 button.chip-inactive:hover,
 button.chip-inactive:focus-visible,
-button.chip-inactive.copied {
+button.chip-inactive.copied,
+.chip-inactive:hover {
   opacity: 0.85;
 }
 
-button.chip-inactive.copied .chip-host {
+button.chip-inactive.copied .chip-line {
   color: var(--accent);
   font-weight: 600;
 }
 
-/* One line of a fixed height whatever closes it (a host, a status or an adapter logo), so every chip of every
-   section has the same height. */
+/* The first line: the led, 0.5rem to the icon, and a little more to the name. */
 .chip-top {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  height: 1.35rem;
+  height: 1.6rem;
   min-width: 0;
 }
 
-/* The led of a chip: lit in the colour of its role when it runs, dark when it is only available. */
-.chip-led {
+.chip-kind {
   flex: none;
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 50%;
-  background: var(--rule);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--muted) 35%, transparent);
+  width: 1.05rem;
+  height: 1.05rem;
+  color: var(--accent);
 }
 
-.chip-active .chip-led {
-  background: var(--role, var(--accent));
-  box-shadow:
-    0 0 0 2px color-mix(in srgb, var(--role, var(--accent)) 22%, transparent),
-    0 0 8px 1px color-mix(in srgb, var(--role, var(--accent)) 45%, transparent);
+.chip-kind + .chip-name {
+  margin-left: 0.25rem;
+}
+
+.chip-kind svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .chip-name {
+  flex: 1;
   min-width: 0;
   margin: 0;
   overflow: hidden;
@@ -92,104 +138,120 @@ button.chip-inactive.copied .chip-host {
   white-space: nowrap;
 }
 
-.chip-host {
+/* The led of a node: the colour of its state (tokens.css) and, when it is lit, the double ring, in the colour of the
+   node's role. A stopped node is a dark dot; one the workspace does not have is a hollow ring. The state is the
+   `data-state` of the chip or of the led. */
+.chip-led,
+.led {
   flex: none;
-  max-width: 55%;
-  margin-left: auto;
-  overflow: hidden;
-  font: 0.7rem var(--mono);
-  color: var(--accent);
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--led, var(--status-stopped));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--muted) 35%, transparent);
+  transition: background var(--ease), box-shadow var(--ease);
 }
 
-.chip-adapter {
+[data-state="running"] {
+  --led: var(--status-running);
+}
+
+[data-state="unhealthy"] {
+  --led: var(--status-error);
+}
+
+[data-state="working"] {
+  --led: var(--status-warning);
+}
+
+[data-state="running"] .chip-led,
+[data-state="unhealthy"] .chip-led,
+[data-state="working"] .chip-led,
+.led[data-state="running"],
+.led[data-state="unhealthy"],
+.led[data-state="working"] {
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, var(--role, var(--accent)) 22%, transparent),
+    0 0 8px 1px color-mix(in srgb, var(--role, var(--accent)) 45%, transparent);
+}
+
+[data-state="stopped"] .chip-led,
+.led[data-state="stopped"] {
+  background: var(--status-stopped);
+}
+
+[data-state="available"] .chip-led,
+.led[data-state="available"] {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--status-available);
+}
+
+/* The buttons of a chip: the hairline border of the header's, 1.6rem. A consumer puts as many as the node has. */
+.chip-actions {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex: none;
-  align-items: center;
-  margin: 0 0 0 auto;
-  font-size: 0.78rem;
-  font-weight: 400;
+  gap: 0.2rem;
+  margin-left: auto;
+}
+
+.act {
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: 0.5rem;
+  background: none;
   color: var(--muted);
   cursor: pointer;
+  transition: border-color var(--ease), color var(--ease), background var(--ease);
 }
 
-.chip-active .chip-adapter {
-  color: var(--accent);
+.act:hover,
+.act:focus-visible {
+  border-color: var(--accent);
+  background: var(--surface);
+  color: var(--fg);
+  outline: none;
 }
 
-/* The chip shows only the logo of the adapter. Resting on it for 3 seconds makes it ring, like a
-   phone, to say it does something, and it keeps ringing until the pointer leaves or it is clicked
-   (sidebar.js marks it is-answered until the pointer leaves). Clicking it slides the name out to the
-   right, and clicking again takes it back. The name stays in the page for screen readers. */
-.chip-adapter:hover:not(.is-answered) .logo {
-  transform-origin: 50% 15%;
-  animation: ring 1.2s ease-in-out 3s infinite;
+.act svg {
+  display: block;
+  width: 0.95rem;
+  height: 0.95rem;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-.chip-adapter-name {
-  max-width: 0;
-  overflow: hidden;
-  opacity: 0;
-  white-space: nowrap;
-  transition:
-    max-width 240ms ease,
-    margin 240ms ease,
-    opacity 160ms ease;
+/* Narrow, the buttons that are not the node's main one fold into the menu. */
+@container (width < 17rem) {
+  .act-fold {
+    display: none;
+  }
 }
 
-.chip-adapter.is-named .chip-adapter-name {
-  max-width: 9rem;
-  margin-left: 0.4rem;
-  opacity: 1;
-}
-
-.chip-desc {
+/* The second line: one line of a fixed height whether it holds a description, a URL or nothing. */
+.chip-line {
+  display: block;
+  height: 1.25em;
   margin: 0;
   overflow: hidden;
   font-size: 0.75rem;
+  line-height: 1.25;
   color: var(--muted);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-/* A ring: quick swings either way that die down, then a rest before the next ring. */
-@keyframes ring {
-  0%,
-  60%,
-  100% {
-    transform: rotate(0);
-  }
-
-  6% {
-    transform: rotate(16deg);
-  }
-
-  12% {
-    transform: rotate(-14deg);
-  }
-
-  18% {
-    transform: rotate(12deg);
-  }
-
-  24% {
-    transform: rotate(-10deg);
-  }
-
-  30% {
-    transform: rotate(8deg);
-  }
-
-  36% {
-    transform: rotate(-6deg);
-  }
-
-  42% {
-    transform: rotate(4deg);
-  }
-
-  48% {
-    transform: rotate(-2deg);
-  }
+.chip-line.is-url,
+.chip-line code {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--accent);
 }

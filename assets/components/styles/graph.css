@@ -36,7 +36,7 @@ ul.graph-nodes {
   min-height: 26rem;
   overflow: hidden;
   border: 1px solid var(--rule);
-  border-radius: 1.4rem;
+  border-radius: var(--panel-radius);
   background: var(--blueprint);
   cursor: grab;
   touch-action: none;

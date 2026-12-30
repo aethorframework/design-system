@@ -70,14 +70,171 @@ body.flyout-open .flyout-backdrop {
   outline: none;
 }
 
-.flyout .cap-adapter {
+/* The description is two lines tall whatever it holds, so what is under it does not move from one node to the next. */
+.flyout .cap-description {
+  display: -webkit-box;
+  height: 2.9em;
+  margin: 0;
+  padding-right: 0;
+  overflow: hidden;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+/* The header: a tile as tall as the three lines beside it (the kind, the name and the version), and the close button
+   at the top right. */
+.fly-head {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 0 0.95rem;
+  align-items: start;
+}
+
+.fly-tile {
+  display: grid;
+  grid-row: 1 / span 3;
+  place-items: center;
+  width: 3.6rem;
+  height: 3.6rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.8rem;
+  background: var(--surface);
   color: var(--accent);
 }
 
-.flyout .cap-description {
-  display: block;
-  padding-right: 0;
-  -webkit-line-clamp: unset;
+.fly-tile svg,
+.fly-tile .logo {
+  width: 1.7rem;
+  height: 1.7rem;
+}
+
+.fly-tile svg {
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.fly-kicker {
+  grid-column: 2;
+  height: 1rem;
+  margin: 0;
+  font-size: 0.66rem;
+  font-weight: 600;
+  line-height: 1rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.fly-head .flyout-close {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+}
+
+.fly-head .cap-name {
+  grid-column: 2;
+  height: 1.55rem;
+  margin: 0;
+  font-size: 1.3rem;
+  line-height: 1.55rem;
+}
+
+.fly-meta {
+  grid-column: 2 / -1;
+  height: 1.05rem;
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.05rem;
+  color: var(--accent);
+}
+
+.fly-meta small {
+  font: 0.72rem var(--mono);
+  color: var(--muted);
+}
+
+/* Under the description: the buttons that act on the node. A consumer that has more than a link to put here draws it
+   inside. */
+.fly-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.btn {
+  display: inline-flex;
+  gap: 0.45rem;
+  align-items: center;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.55rem;
+  background: none;
+  color: var(--fg);
+  font: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: border-color var(--ease), background var(--ease);
+}
+
+.btn:hover,
+.btn:focus-visible {
+  border-color: var(--accent);
+  background: var(--surface);
+  outline: none;
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+.btn:disabled:hover,
+.btn[aria-disabled="true"]:hover {
+  border-color: var(--rule);
+  background: none;
+}
+
+.btn svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.fly-section {
+  margin: 0.6rem 0 0;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.fly-details {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.35rem 1rem;
+  margin: 0;
+  font-size: 0.8rem;
+}
+
+.fly-details dt {
+  color: var(--muted);
+}
+
+.fly-details dd {
+  min-width: 0;
+  margin: 0;
+  font: 0.75rem var(--mono);
+  overflow-wrap: anywhere;
 }
 
 .cap-fields {
@@ -101,7 +258,6 @@ body.flyout-open .flyout-backdrop {
 .cap-field dd {
   margin: 0;
 }
-
 
 .cap-copy {
   display: flex;

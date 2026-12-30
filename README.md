@@ -29,9 +29,10 @@ have one too (`--aethor-glow-for-light`).
 
 ## The components
 
-`assets/components/` holds the style sheets and the scripts the Aethor pages draw with (the apps portal, its sidebar,
-flyouts and architecture graph), and `AethorDesign::Components` lists them in the order a page loads them. The markup
-is each tool's own; [`docs/components.md`](docs/components.md) is the contract between the two.
+`assets/components/` holds the style sheets, the scripts and the icons the Aethor pages draw with (the apps portal, its
+header, spotlight, sidebar, flyouts and architecture graph), and `AethorDesign::Components` lists them in the order a
+page loads them. The markup is each tool's own; [`docs/components.md`](docs/components.md) is the contract between the
+two.
 
 ## Use it from a Ruby tool
 

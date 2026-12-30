@@ -1,0 +1,110 @@
+/* Spotlight: a search that opens over the page, to jump to one of a list (spotlight.js). The consumer draws the items. */
+.spotlight-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: none;
+  background: color-mix(in srgb, var(--bg) 60%, transparent);
+  backdrop-filter: blur(3px);
+}
+
+.spotlight-backdrop.open {
+  display: block;
+}
+
+.spotlight {
+  position: fixed;
+  top: min(5rem, 12vh);
+  left: 50%;
+  z-index: 21;
+  display: none;
+  width: min(34rem, 94vw);
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: 1rem;
+  background: var(--bg);
+  box-shadow: 0 30px 80px -20px var(--glow);
+  transform: translateX(-50%);
+}
+
+.spotlight.open {
+  display: block;
+}
+
+.spotlight-field {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid var(--rule);
+  color: var(--muted);
+}
+
+.spotlight-field svg {
+  flex: none;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.spotlight-field input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: none;
+  color: var(--fg);
+  font: inherit;
+  outline: none;
+}
+
+.spotlight-list {
+  max-height: min(18rem, 50vh);
+  margin: 0;
+  padding: 0.4rem;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.spotlight-item {
+  display: flex;
+  gap: 0.7rem;
+  align-items: center;
+  padding: 0.5rem 0.7rem;
+  border-radius: 0.6rem;
+  cursor: pointer;
+}
+
+.spotlight-item[hidden] {
+  display: none;
+}
+
+.spotlight-item[aria-selected="true"] {
+  background: var(--surface-hover);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 55%, var(--rule));
+}
+
+.spotlight-item small {
+  margin-left: auto;
+  font: 0.7rem var(--mono);
+  color: var(--muted);
+}
+
+.spotlight-empty {
+  padding: 0.8rem 1rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.spotlight-empty[hidden] {
+  display: none;
+}
+
+.spotlight-hints {
+  display: flex;
+  gap: 1rem;
+  padding: 0.5rem 1rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.7rem;
+  color: var(--muted);
+}

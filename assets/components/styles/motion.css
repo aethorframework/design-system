@@ -1,15 +1,4 @@
 /* Motion: the keyframes of the page, and none of it for a reader who asks for less. */
-@keyframes levitate {
-  0%,
-  100% {
-    transform: translateY(0) rotate(-0.6deg);
-  }
-
-  50% {
-    transform: translateY(-8px) rotate(0.6deg);
-  }
-}
-
 @keyframes breathe {
   0%,
   100% {

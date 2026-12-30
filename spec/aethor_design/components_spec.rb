@@ -8,12 +8,20 @@ RSpec.describe AethorDesign::Components do
   let(:hooks) { %w[] }
 
   describe ".files" do
+    def all
+      [
+        *described_class.styles,
+        *described_class.head_scripts,
+        *described_class.graph_scripts,
+        *described_class.icons,
+      ]
+    end
+
     it "lists every file under assets/components, and no other" do
       expect(described_class.files).to match_array(AethorDesign.files.grep(%r{\Acomponents/}))
     end
 
-    it "lists the style sheets, then the scripts of the head, then the scripts of the graph" do
-      all = [*described_class.styles, *described_class.head_scripts, *described_class.graph_scripts]
+    it "lists the style sheets, the scripts of the head, the scripts of the graph, then the icons" do
       expect(described_class.files).to eq(all)
     end
   end
@@ -68,6 +76,16 @@ RSpec.describe AethorDesign::Components do
     it "are styled by a sheet, except the hooks" do
       unstyled = ReferencePage.classes.reject { |name| ComponentsContract.styled?(name) }
       expect(unstyled - hooks).to be_empty
+    end
+  end
+
+  describe "the controls of the reference page" do
+    let(:nested) do
+      "button button, button a[href], a[href] button, a[href] a[href], [role=button] button, [role=button] a[href]"
+    end
+
+    it "has no control inside another one" do
+      expect(ReferencePage.document.css(nested)).to be_empty
     end
   end
 end

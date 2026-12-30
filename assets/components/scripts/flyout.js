@@ -1,10 +1,30 @@
-// Aethor apps portal, flyouts: a detail card opens its side flyout; the backdrop, the close button and
-// Escape close it, and focus goes back to the card that opened it.
+// Aethor apps portal, flyouts: a detail card or a chip's name opens its side flyout; the backdrop, the close button and
+// Escape close it, and focus goes back to the button that opened it. While a flyout is open the focus stays inside it:
+// Tab goes round its controls and a focus that lands outside comes back.
 (function () {
+  const FOCUSABLE = "button, a[href], input, [tabindex]:not([tabindex='-1'])";
   let opener = null;
 
+  const current = () => document.querySelector(".flyout.open");
+
+  function focusable(flyout) {
+    return [...flyout.querySelectorAll(FOCUSABLE)].filter(function (el) { return !el.disabled && !el.hidden; });
+  }
+
+  // Tab and Shift+Tab go round the controls of the flyout and never leave it.
+  function trap(event, flyout) {
+    const controls = focusable(flyout);
+    event.preventDefault();
+    if (controls.length === 0) return;
+    const last = controls.length - 1;
+    const index = controls.indexOf(document.activeElement);
+    const step = event.shiftKey ? -1 : 1;
+    if (index === -1) controls[event.shiftKey ? last : 0].focus();
+    else controls[(index + step + controls.length) % controls.length].focus();
+  }
+
   function closeFlyout() {
-    const open = document.querySelector(".flyout.open");
+    const open = current();
     if (!open) return;
     open.classList.remove("open");
     document.body.classList.remove("flyout-open");
@@ -22,7 +42,19 @@
   }
 
   document.addEventListener("keydown", function (event) {
+    const open = current();
+    if (!open) return;
+    // A key typed in another dialog (the spotlight) over the flyout is that dialog's.
+    const dialog = event.target.closest && event.target.closest("[role=dialog]");
+    if (dialog && dialog !== open) return;
     if (event.key === "Escape") closeFlyout();
+    if (event.key === "Tab") trap(event, open);
+  });
+
+  document.addEventListener("focusin", function (event) {
+    const open = current();
+    // Another dialog (the spotlight) may be on top of the flyout: the focus is its to keep.
+    if (open && !event.target.closest("[role=dialog]")) open.querySelector(".flyout-close").focus();
   });
 
   document.addEventListener("click", function (event) {

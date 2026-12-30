@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "components/icons"
+
 module AethorDesign
   # The components of the Aethor pages (the apps portal and whatever draws the same way): their style sheets and
   # their scripts, under `assets/components/`, in the order a page loads them. The markup is each consumer's own;
@@ -11,18 +13,19 @@ module AethorDesign
   module Components
     # The version of the contract: a change to a class, a data attribute, the DOM the scripts read or the schema of
     # the graph's data bumps it.
-    SCHEMA_VERSION = 1
+    SCHEMA_VERSION = 2
 
     # The style sheets, in the order the page links them (after the brand tokens, `css/tokens.css`).
     STYLES = %w[
       tokens
       fonts
       base
-      hero
+      header
       page
       card
       capability
       flyout
+      spotlight
       footer
       motion
       graph
@@ -35,7 +38,14 @@ module AethorDesign
     ].map { |name| "components/styles/#{name}.css" }.freeze
 
     # The scripts of the head: the theme runs before the first paint, the others wait for the page.
-    HEAD_SCRIPTS = %w[theme sidebar flyout copy footer].map { |name| "components/scripts/#{name}.js" }.freeze
+    HEAD_SCRIPTS = %w[
+      theme
+      sidebar
+      flyout
+      copy
+      spotlight
+      footer
+    ].map { |name| "components/scripts/#{name}.js" }.freeze
 
     # The scripts at the end of the page: the parts of the graph, then the graph, which joins them.
     GRAPH_SCRIPTS = %w[
@@ -57,8 +67,15 @@ module AethorDesign
       # @return [Array<String>] the scripts to link at the end of the page, relative to `assets/`, in load order
       def graph_scripts = GRAPH_SCRIPTS
 
-      # @return [Array<String>] every file of the components, relative to `assets/`, in load order
-      def files = [*styles, *head_scripts, *graph_scripts]
+      # @return [Array<String>] the icons, relative to `assets/`, in the order of {Icons::KEYS}
+      def icons = Icons.files
+
+      # @param kind [String, Symbol] a kind of node (`database`, `service`)
+      # @return [String] the key of its icon, {Icons::DEFAULT} for a kind that has none
+      def kind_icon(kind) = Icons.for_kind(kind)
+
+      # @return [Array<String>] every file of the components, relative to `assets/`, in load order, then the icons
+      def files = [*styles, *head_scripts, *graph_scripts, *icons]
     end
   end
 end
